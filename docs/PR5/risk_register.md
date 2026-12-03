@@ -3,7 +3,7 @@
 **Team:** Group 15
 **Feature:** Shared cloud database on MongoDB Atlas ([#11](https://github.com/carissa-chen/hotel-package-tracker/issues/11))
 
-Exposure = Probability x Cost (days). Impact: 1 Catastrophic, 2 Critical, 3 Marginal, 4 Negligible. Rows are sorted by exposure, highest first. The ID prefix names the member whose file holds the risk: DM is David Martindale.
+Exposure = Probability x Cost (days). Impact: 1 Catastrophic, 2 Critical, 3 Marginal, 4 Negligible. Rows are sorted by exposure, highest first. The ID prefix names the member whose file holds the risk: DM is David Martindale; NM is Nishanth Mahendran.
 
 | ID         | Risk (CTC) | Category | P | Impact | Cost (days) | Exposure | Response | Trigger | Owner            | Status |
 |------------|---|---|---|---|---|---|---|---|------------------|---|
