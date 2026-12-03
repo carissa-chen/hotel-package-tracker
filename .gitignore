@@ -25,4 +25,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+<<<<<<< HEAD
 .env
+=======
+.env
+>>>>>>> 40aadca17a9adac94665758fb1d881d5e1d680d8
