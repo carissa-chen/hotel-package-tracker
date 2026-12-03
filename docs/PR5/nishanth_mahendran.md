@@ -1,36 +1,33 @@
 # Nishanth Mahendran
 
 **Team:** Group 15  
-**Branches:** `fix/issue-64`, `fix/issue-65`
+**Feature:** Shared cloud database on MongoDB Atlas ([#11](https://github.com/carissa-chen/hotel-package-tracker/issues/11))
 
-## Bug Fix 1: Issue #64
+## My Risks
 
-- **Issue:** [Issue #64]([https://github.com/carissa-chen/hotel-package-tracker/issues/64])
-- **Pull Request:** [PR #88](https://github.com/carissa-chen/hotel-package-tracker/pull/88)
-- **Bucket:** Code bu`g
+I own the two risks below the team cutoff in the risk register.
 
-The package form displayed a success message even when the server returned a failed response. I fixed this by checking `response.ok` before showing the success message. Failed saves now display an error instead.
+| ID | Risk (CTC) | Category | P | Impact | Cost (days) | Exposure |
+|---|---|---|---:|---:|---:|---:|
+| R-NM-05 | Given that the connection string holds the database password and four people will paste it into a local `.env` file beside a public repository, then there is concern that it is committed, which forces a new password for everyone and a cleanup of the Git history. | Technical | 0.3 | 2 | 1.5 | 0.45 |
+| R-NM-06 | Given that the feature makes the front desk depend on an internet connection and an outside service, then there is concern that staff cannot log or look up packages during an outage, which the local database did not have. | Business | 0.2 | 2 | 1 | 0.2 |
 
-### Screenshots
+## RMMM Plans
 
-![Before](./screenshots/nishanth_mahendran_issue64_before.png)
+### R-NM-05: Connection string accidentally committed
 
-![After](./screenshots/nishanth_mahendran_issue64_after.png)
+- **Owner:** Nishanth Mahendran
+- **Response:** Mitigate
+- **Mitigation:** Add `.env` to `.gitignore`, provide an `.env.example` file with only a placeholder value, and remind the team never to commit the real connection string.
+- **Monitoring/Trigger:** A tracked file or commit contains a MongoDB connection string with a password.
+- **Management:** Immediately rotate the MongoDB password, remove the secret from the affected files, notify the team, and clean the Git history if necessary.
+- **Status:** Watching
 
-## Bug Fix 2: Issue #65
+### R-NM-06: Atlas outage or internet failure
 
-- **Issue:** [Issue #65]([https://github.com/carissa-chen/hotel-package-tracker/issues/65])
-- **Pull Request:** [PR #92](https://github.com/carissa-chen/hotel-package-tracker/pull/92)
-- **Bucket:** Code/configuration bug
-
-The lint command incorrectly treated backend and Jest files as browser files. I updated the ESLint configuration to recognize Node.js and Jest globals and fixed the remaining unused-code errors.
-
-### Screenshots
-
-![Before](./screenshots/nishanth_mahendran_issue65_before.png)
-
-![After](./screenshots/nishanth_mahendran_issue65_after.png)
-
-## AI Disclosure
-
-I used AI to help understand the error messages and identify possible fixes. I reviewed the changes myself, ran the tests and build, and pushed the work through separate pull requests.
+- **Owner:** Nishanth Mahendran
+- **Response:** Accept
+- **Mitigation:** Keep the existing local MongoDB fallback so the application can still run during an Atlas outage or internet failure.
+- **Monitoring/Trigger:** MongoDB Atlas is unavailable or the application cannot connect during a work session.
+- **Management:** Use the local MongoDB fallback, record the outage, and reconnect to Atlas when the service becomes available.
+- **Status:** Watching
