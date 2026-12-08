@@ -85,17 +85,83 @@ hotel-package-tracker/
 
 > The project structure may change as development continues.
 
-## Installation
+## Installation and setup
 
-Install Node.js and npm. You also need a running MongoDB server or a MongoDB connection string.
+These steps work on Windows, macOS, and Linux. Follow them in order.
 
-From the project directory, install dependencies:
+### What you need
+
+- **Node.js 22 or newer**, which includes npm. Check with `node -v`.
+- **Git**, to clone the repository.
+- **A MongoDB database**, one of these:
+  - The team's MongoDB Atlas cluster. Ask a team member for a database username and password, and ask them to add your IP address to the Atlas network access list.
+  - MongoDB installed and running on your own computer.
+
+### 1. Clone and install
 
 ```bash
+git clone https://github.com/carissa-chen/hotel-package-tracker.git
+cd hotel-package-tracker
 npm install
 ```
 
-By default, the backend connects to `mongodb://localhost:27017/hotel-tracker`. To use another database, set the `MONGO_URI` environment variable before starting the backend.
+### 2. Set the database connection
+
+The backend reads its database connection string from a file named `.env` in the project folder. This file is not in the repository because it holds a password, and `.gitignore` keeps it out of commits. Make your own copy from the template:
+
+```bash
+cp .env.example .env      # macOS, Linux, or Git Bash
+copy .env.example .env    # Windows PowerShell or Command Prompt
+```
+
+Open `.env` and replace `<db_username>` and `<db_password>` with your Atlas database user. The file holds one line, and that line must start with `MONGO_URI=`.
+
+To use MongoDB on your own computer instead, set the line to `MONGO_URI=mongodb://localhost:27017/hotel-tracker`. If there is no `.env` file, the backend uses this local address.
+
+Do not commit `.env`, and do not paste the real connection string into code, issues, or screenshots.
+
+Atlas accepts connections only from IP addresses on its access list. When you change networks (home, campus, or a phone hotspot), add the new IP address in Atlas under **Network Access** before you start the backend.
+
+### 3. Start the backend (terminal 1)
+
+```bash
+npm start
+```
+
+It worked if you see both of these lines:
+
+```text
+✅ Connected to MongoDB
+🚀 Server running on http://127.0.0.1:5000
+```
+
+Leave this terminal open. The backend must keep running while you use the app.
+
+If you see `❌ Database connection error:` instead, the server stops. Check that:
+
+- `.env` exists in the project folder, its line starts with `MONGO_URI=`, and the username and password are correct.
+- Your current IP address is on the Atlas network access list. A timeout or "server selection" error usually means it is not.
+- Port 5000 is free. The front end expects the backend on port 5000. On macOS, AirPlay Receiver uses port 5000. If you see `EADDRINUSE`, turn off AirPlay Receiver in System Settings.
+
+### 4. Start the front end (terminal 2)
+
+Open a second terminal in the same project folder and run:
+
+```bash
+npm run dev
+```
+
+Open the address Vite prints, usually http://localhost:5173.
+
+### 5. Check that a package saves
+
+The database starts empty. There is no seed data and no login.
+
+Use made-up test data only. The package API does not require a login yet, so anyone who can reach the backend can read every record. See `docs/PR5/risk_register.md`.
+
+1. Fill in the **Log a Package** form with test values and click **Submit**.
+2. "Package logged successfully!" means the record was saved. "Could not save package:" followed by a reason means it was not.
+3. To see every saved record, open http://127.0.0.1:5000/api/packages in a browser. Your test package should be in the list.
 
 
 ## Usage
@@ -185,15 +251,10 @@ The running app supports package logging. Features described as planned have not
 
 ## How to run
 
-**Front end terminal** 
-```
-npm install
-npm run dev
-```
-**Backend terminal**
-```
-npm start
-```
+See [Installation and setup](#installation-and-setup). In short, after the one-time setup:
+
+1. Terminal 1: `npm start` (backend, port 5000). Wait for `✅ Connected to MongoDB`.
+2. Terminal 2: `npm run dev` (front end, port 5173).
 
 ## Future Improvements
 
