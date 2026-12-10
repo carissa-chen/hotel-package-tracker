@@ -7,7 +7,7 @@ I built the automated tests for the database configuration, Issue [#106](https:/
 ## 2. My Code
 
 - [PR #118](https://github.com/carissa-chen/hotel-package-tracker/pull/118): failing tests first, then the `server.js` change, `npm run check:db`, README note, and test case TT-08. Merged Dec 9.
-- [PR ##119](https://github.com/carissa-chen/hotel-package-tracker/pulls): fixes from the Copilot review of #118. A password with an unescaped `@`, or a connection string with no `mongodb://`, could show part of the password in the error message. Adds 5 more tests, and closes risk R-TT-07 in the register.
+- [PR #119](https://github.com/carissa-chen/hotel-package-tracker/pull/119): fixes from the Copilot review of #118. A password with an unescaped `@`, or a connection string with no `mongodb://`, could show part of the password in the error message. Adds 5 more tests, and closes risk R-TT-07 in the register.
 
 ## 3. My Tests
 
