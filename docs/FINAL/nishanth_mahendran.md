@@ -1,12 +1,12 @@
-\# Nishanth Mahendran
+# Nishanth Mahendran
 
 
 
-\## 1. My Part
+## 1. My Part
 
 
 
-I worked on Issue #104, which configured the backend to use a shared MongoDB Atlas database through the MONGO\_URI environment variable. I also helped protect the database credentials by adding an .env.example placeholder and making sure the real .env file is ignored by Git. The application keeps a local MongoDB fallback so the system can still be used if Atlas or the internet is unavailable.
+I worked on Issue #104, which configured the backend to use a shared MongoDB Atlas database through the MONGO_URI environment variable. I also helped protect the database credentials by adding an .env.example placeholder and making sure the real .env file is ignored by Git. The application keeps a local MongoDB fallback so the system can still be used if Atlas or the internet is unavailable.
 
 
 
@@ -14,7 +14,7 @@ Issue: https://github.com/carissa-chen/hotel-package-tracker/issues/104
 
 
 
-\## 2. My Code
+## 2. My Code
 
 
 
@@ -26,11 +26,11 @@ Pull request: https://github.com/carissa-chen/hotel-package-tracker/pull/112
 
 
 
-\## 3. My Tests
+## 3. My Tests
 
 
 
-\### AC1: Uses the MongoDB environment configuration and reports a successful connection
+### AC1: Uses the MongoDB environment configuration and reports a successful connection
 
 
 
@@ -38,15 +38,15 @@ This test checks that the backend includes the MongoDB environment configuration
 
 
 
-!\[Before test](screenshots/nishanth\_mahendran\_test\_before.png)
+![Before test](screenshots/nishanth_mahendran_test_before.png)
 
 
 
-!\[After test](screenshots/nishanth\_mahendran\_test\_after.png)
+![After test](screenshots/nishanth_mahendran_test_after.png)
 
 
 
-\### AC5: Protects the real connection string and provides placeholder credentials
+### AC5: Protects the real connection string and provides placeholder credentials
 
 
 
@@ -58,7 +58,7 @@ Both acceptance-criteria tests passed after the completed feature was restored.
 
 
 
-\## 4. Full Suite
+## 4. Full Suite
 
 
 
@@ -66,15 +66,15 @@ I ran the full test suite after restoring my completed feature. All 17 test suit
 
 
 
-!\[Full test suite](screenshots/nishanth\_mahendran\_full\_suite.png)
+![Full test suite](screenshots/nishanth_mahendran_full_suite.png)
 
 
 
-\## 5. My Risk
+## 5. My Risk
 
 
 
-\### R-NM-05: Connection string accidentally committed
+### R-NM-05: Connection string accidentally committed
 
 
 
@@ -82,7 +82,7 @@ This risk did not occur. The real connection string is kept in the local .env fi
 
 
 
-\### R-NM-06: Atlas outage or internet failure
+### R-NM-06: Atlas outage or internet failure
 
 
 
@@ -90,7 +90,7 @@ This risk did not occur during development. The local MongoDB fallback remains a
 
 
 
-\## 6. AI Disclosure
+## 6. AI Disclosure
 
 
 
