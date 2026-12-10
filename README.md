@@ -143,6 +143,14 @@ If you see `❌ Database connection error:` instead, the server stops. Check tha
 - Your current IP address is on the Atlas network access list. A timeout or "server selection" error usually means it is not.
 - Port 5000 is free. The front end expects the backend on port 5000. On macOS, AirPlay Receiver uses port 5000. If you see `EADDRINUSE`, turn off AirPlay Receiver in System Settings.
 
+To test only the database connection, without starting the server, run:
+
+```bash
+npm run check:db
+```
+
+It prints `✅ Connected.` and the number of saved packages, or the same error message and checklist as above. The password in the printed address is always shown as `****`. This check needs the network, so `npm test` and GitHub Actions do not run it.
+
 ### 4. Start the front end (terminal 2)
 
 Open a second terminal in the same project folder and run:
