@@ -49,4 +49,43 @@ describe("TT-05 | AC1: the server connects to the database named in MONGO_URI", 
 
         log.mockRestore();
     });
+
+    describe("AC1: npm start picks the database from the environment when no address is passed in", () =>
+    {
+        //this saves the real MONGO_URI so each test can change it and put it back afterwards
+        const savedUri = process.env.MONGO_URI;
+        afterEach(() =>
+        {
+            if (savedUri === undefined) delete process.env.MONGO_URI;
+            else process.env.MONGO_URI = savedUri;
+        });
+
+        //this starts the server the way npm start does, without passing uri, and returns the address it connected to
+        async function connectedTo()
+        {
+            const connect = jest.fn().mockResolvedValue();
+            const log = jest.spyOn(console, "log").mockImplementation(() => {});
+            await server.startServer({ connect, listen: jest.fn(), exit: jest.fn() });
+            log.mockRestore();
+            return connect.mock.calls[0][0];
+        }
+
+        test("AC1: connects to MONGO_URI when it is set", async () =>
+        {
+            process.env.MONGO_URI = ATLAS_URI;
+            expect(await connectedTo()).toBe(ATLAS_URI);
+        });
+
+        test("AC1: connects to the local database when MONGO_URI is missing", async () =>
+        {
+            delete process.env.MONGO_URI;
+            expect(await connectedTo()).toBe(LOCAL_URI);
+        });
+
+        test("AC1: connects to the local database when MONGO_URI is blank", async () =>
+        {
+            process.env.MONGO_URI = "   ";
+            expect(await connectedTo()).toBe(LOCAL_URI);
+        });
+    });
 });
