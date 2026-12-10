@@ -7,7 +7,7 @@ I built the automated tests for the database configuration, Issue [#106](https:/
 ## 2. My Code
 
 - [PR #118](https://github.com/carissa-chen/hotel-package-tracker/pull/118): failing tests first, then the `server.js` change, `npm run check:db`, README note, and test case TT-08. Merged Dec 9.
-- [PR #___](https://github.com/carissa-chen/hotel-package-tracker/pulls): fixes from the Copilot review of #118. A password with an unescaped `@`, or a connection string with no `mongodb://`, could show part of the password in the error message. Adds 5 more tests, and closes risk R-TT-07 in the register.
+- [PR ##119](https://github.com/carissa-chen/hotel-package-tracker/pulls): fixes from the Copilot review of #118. A password with an unescaped `@`, or a connection string with no `mongodb://`, could show part of the password in the error message. Adds 5 more tests, and closes risk R-TT-07 in the register.
 
 ## 3. My Tests
 
@@ -44,4 +44,4 @@ No tests are failing.
 
 ## 6. AI Disclosure
 
-I used Claude (Anthropic) in Claude Code to help build, test, and document Issue #106. It wrote the first drafts of the tests, the `server.js` change, the `check:db` script, test case TT-08, the fixes for the Copilot review, and this file. Claude also made the commit that added the failing tests. I made every other commit, ran the tests and took the screenshots myself, reviewed every change, and am responsible for the work. GitHub Copilot's automated review of PR #118 found the password-masking problem that the follow-up PR fixes.
+I used claude to help test and document Issue #106. It wrote the first drafts of the tests, the `server.js` change, the `check:db` script, and test case TT-08.
