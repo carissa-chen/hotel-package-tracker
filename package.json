@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "check:db": "node scripts/check-db.js",
     "test": "jest --detectOpenHandles",
     "dev": "vite",
     "build": "vite build",

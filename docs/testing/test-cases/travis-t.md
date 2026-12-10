@@ -140,25 +140,36 @@ The "PackageInfo" object is created successfully, and its six fields contain the
 
 ---
 
-**Test ID:**
-**From Part 6:** (old test number, or New)
-**Written by:**
-**Title:**
-**Traces to:**
-**Test type:**
+**Test ID:** TT-08
+**From Part 6:** New
+**Written by:** Travis Trinidad
+**Title:** A package logged on one computer appears on a second computer that uses the same Atlas database
+**Traces to:** PR5 acceptance criterion 3; REQ-10 Store in Database ([#11](https://github.com/carissa-chen/hotel-package-tracker/issues/11)); Issue [#106](https://github.com/carissa-chen/hotel-package-tracker/issues/106)
+**Test type:** System (manual)
 **Preconditions:**
+- Two computers, A and B, each with the repository cloned and `npm install` run.
+- Each computer has a `.env` file whose `MONGO_URI` points to the team's Atlas cluster. Both use the same connection string.
+- Each computer's current IP address is on the Atlas Network Access list.
+- On each computer, `npm run check:db` prints "✅ Connected".
+
 **Test data:**
+- Guest first name: Test
+- Guest last name: TwoComputer
+- Tracking number: TEST-TT08-001 (the `TEST-` prefix marks it as a test record, per risk R-TT-08)
+- Carrier: UPS
 
 **Steps:**
-1.
-2.
-3.
+1. On computer A, run `npm start` in one terminal and `npm run dev` in a second terminal.
+2. On computer A, open the address Vite prints, fill in the Log a Package form with the test data, and click Submit.
+3. On computer A, confirm the alert says "Package logged successfully!".
+4. On computer B, run `npm start`. Do not log anything on computer B.
+5. On computer B, open http://127.0.0.1:5000/api/packages in a browser and search the page for `TEST-TT08-001`.
 
-**Expected result:**
-**Actual result:**
+**Expected result:** Computer B's `GET /api/packages` response contains one record with tracking number `TEST-TT08-001`, guest name "Test TwoComputer", carrier "UPS", and status "Logged". The record came from computer A through the shared Atlas database.
+**Actual result:** Not run yet. Fill in after the two-computer run.
 **Status:**
-**Severity:**
-**V or V:**
-**GitHub Issue:**
+**Severity:** (Fail only)
+**V or V:** (Fail only)
+**GitHub Issue:** (Fail only)
 
 ---
