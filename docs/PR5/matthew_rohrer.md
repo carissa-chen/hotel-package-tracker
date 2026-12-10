@@ -27,7 +27,7 @@ The team cutoff sits under R-MR-04.
 
 - **Owner:** Matthew Rohrer
 - **Response:** Mitigate
-- **Mitigation:** By Dec 4 I create the cluster and invite all three teammates to the Atlas project, with Nish as a second Project Owner. The connection string goes to the team in a private message, never into the repo.
+- **Mitigation:** By Dec 4 David creates the cluster and invite all three teammates to the Atlas project, with Nish as a second Project Owner. The connection string goes to the team in a private message, never into the repo.
 - **Monitoring (trigger):** [#103][i103] is still in Todo at the end of Dec 4, or a teammate reports on Dec 5 that they cannot open the Atlas project.
 - **Management:** Nish creates a cluster under his own account and shares that connection string. The code needs no change, because only the value of `MONGO_URI` differs. Until a cluster exists, the others build against the local fallback.
 - **Status:** Open
@@ -36,7 +36,7 @@ The team cutoff sits under R-MR-04.
 
 - **Owner:** Matthew Rohrer
 - **Response:** Mitigate
-- **Mitigation:** I add each teammate's home IP address to the access list when they join, and the campus network before the demo. The README piece ([#105][i105]) includes the fix for a refused connection.
+- **Mitigation:** David adds each teammate's home IP address to the access list when they join, and the campus network before the demo. The README piece ([#105][i105]) includes the fix for a refused connection.
 - **Monitoring (trigger):** `npm start` or `check:db` fails with a network or timeout error from a location that has not connected before.
 - **Management:** Open the access list to all addresses for the demo window and close it afterward. The database holds only test records and still needs the password. If that also fails, use the local fallback.
 - **Status:** Open
