@@ -17,7 +17,7 @@ const server = require("../server");
 const ATLAS_URI = "mongodb+srv://test-user:test-pass@example.mongodb.net/hotel-tracker";
 
 //this starts the server with a connection that always fails and returns what it printed
-async function startWithFailedConnection(reason)
+async function startWithFailedConnection(reason, uri = ATLAS_URI)
 {
     errorSpy.mockClear();
     const connect = jest.fn().mockRejectedValue(new Error(reason));
@@ -25,7 +25,7 @@ async function startWithFailedConnection(reason)
     const exit = jest.fn();
     const log = jest.spyOn(console, "log").mockImplementation(() => {});
 
-    await server.startServer({ uri: ATLAS_URI, connect, listen, exit });
+    await server.startServer({ uri, connect, listen, exit });
 
     const printed = errorSpy.mock.calls.flat().map(String).join("\n");
     const logged = log.mock.calls.flat().map(String).join("\n");
@@ -63,5 +63,28 @@ describe("TT-07 | AC1 failure path: a failed connection is clear and stops the s
         //this checks the password is hidden even when the driver's own error repeats the connection string
         expect(printed).not.toContain("test-pass");
         expect(printed).toContain("example.mongodb.net");
+    });
+
+    test("AC1: never prints a password that contains an unescaped @", async () =>
+    {
+        //this is a mistyped connection string: the "@" in the password should have been written as %40
+        const uri = "mongodb+srv://test-user:pa@ss-word@example.mongodb.net/hotel-tracker";
+        const { printed } = await startWithFailedConnection(`Could not connect with ${uri}`, uri);
+
+        //this checks that no piece of the password shows up anywhere in the message
+        expect(printed).not.toContain("pa@ss");
+        expect(printed).not.toContain("ss-word");
+        expect(printed).toContain("example.mongodb.net");
+    });
+
+    test("AC1: hides a connection string that is missing mongodb://", async () =>
+    {
+        //this is a mistyped connection string with no scheme, so the password cannot be found safely
+        const uri = "test-user:secret-pass@example.mongodb.net/hotel-tracker";
+        const { printed } = await startWithFailedConnection(`Invalid scheme in ${uri}`, uri);
+
+        //this checks the whole connection string is left out instead of being printed with its password
+        expect(printed).not.toContain("secret-pass");
+        expect(printed).toContain("connection string hidden");
     });
 });
