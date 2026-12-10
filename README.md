@@ -83,19 +83,15 @@ hotel-package-tracker/
 └── README.md
 ```
 
-> The project structure may change as development continues.
-
 ## Installation and setup
 
-These steps work on Windows, macOS, and Linux. Follow them in order.
+These steps run the whole app on your own computer, with the database on your computer too. You do not need a MongoDB account, a password, or a `.env` file. They work on Windows, macOS, and Linux. Follow them in order.
 
 ### What you need
 
-- **Node.js 22 or newer**, which includes npm. Check with `node -v`.
-- **Git**, to clone the repository.
-- **A MongoDB database**, one of these:
-  - The team's MongoDB Atlas cluster. Ask a team member for a database username and password, and ask them to add your IP address to the Atlas network access list.
-  - MongoDB installed and running on your own computer.
+- **Node.js 22 or newer**, which includes npm. Download it from https://nodejs.org. Check with `node -v`.
+- **Git**, to download the repository. Download it from https://git-scm.com.
+- **MongoDB Community Server**, the free database the app saves packages in. Step 2 shows how to install it.
 
 ### 1. Clone and install
 
@@ -105,22 +101,39 @@ cd hotel-package-tracker
 npm install
 ```
 
-### 2. Set the database connection
+### 2. Install and start MongoDB on your computer
 
-The backend reads its database connection string from a file named `.env` in the project folder. This file is not in the repository because it holds a password, and `.gitignore` keeps it out of commits. Make your own copy from the template:
+The backend saves packages in a local MongoDB database at `mongodb://localhost:27017/hotel-tracker`. You install MongoDB once. Pick the line for your system:
+
+- **Windows:** download the MSI installer from https://www.mongodb.com/try/download/community and run it. Choose **Complete**, and leave **Install MongoD as a Service** checked. MongoDB then starts by itself every time the computer turns on.
+- **macOS** (with Homebrew):
+
+  ```bash
+  brew tap mongodb/brew
+  brew install mongodb-community
+  brew services start mongodb-community
+  ```
+
+- **Linux:** follow the guide for your distribution at https://www.mongodb.com/docs/manual/administration/install-on-linux/, then start it with `sudo systemctl start mongod`.
+- **Docker** (any system, if you already use Docker):
+
+  ```bash
+  docker run -d --name hotel-mongo -p 27017:27017 mongo
+  ```
+
+  After a restart, start it again with `docker start hotel-mongo`.
+
+You do not need to create the `hotel-tracker` database. MongoDB creates it the first time a package is saved.
+
+**Do not create a `.env` file for this setup.** With no `.env` file, the backend uses the local database automatically. A `.env` copied from `.env.example` points at the team's cloud database, which needs a password you do not have, so the backend fails to connect.
+
+Check that the backend can reach MongoDB:
 
 ```bash
-cp .env.example .env      # macOS, Linux, or Git Bash
-copy .env.example .env    # Windows PowerShell or Command Prompt
+npm run check:db
 ```
 
-Open `.env` and replace `<db_username>` and `<db_password>` with your Atlas database user. The file holds one line, and that line must start with `MONGO_URI=`.
-
-To use MongoDB on your own computer instead, set the line to `MONGO_URI=mongodb://localhost:27017/hotel-tracker`. If there is no `.env` file, the backend uses this local address.
-
-Do not commit `.env`, and do not paste the real connection string into code, issues, or screenshots.
-
-Atlas accepts connections only from IP addresses on its access list. When you change networks (home, campus, or a phone hotspot), add the new IP address in Atlas under **Network Access** before you start the backend.
+It prints `✅ Connected.` and the number of saved packages, which is 0 the first time. If it prints `❌ Database connection error:`, see the checklist in step 3.
 
 ### 3. Start the backend (terminal 1)
 
@@ -139,17 +152,15 @@ Leave this terminal open. The backend must keep running while you use the app.
 
 If you see `❌ Database connection error:` instead, the server stops. Check that:
 
-- `.env` exists in the project folder, its line starts with `MONGO_URI=`, and the username and password are correct.
-- Your current IP address is on the Atlas network access list. A timeout or "server selection" error usually means it is not.
-- Port 5000 is free. The front end expects the backend on port 5000. On macOS, AirPlay Receiver uses port 5000. If you see `EADDRINUSE`, turn off AirPlay Receiver in System Settings.
+- **MongoDB is running.** A reason that contains `ECONNREFUSED` and `27017` means nothing is answering on the MongoDB port. Start it again:
+  - Windows: open the **Services** app, find **MongoDB Server**, and click **Start**.
+  - macOS: `brew services start mongodb-community`
+  - Linux: `sudo systemctl start mongod`
+  - Docker: `docker start hotel-mongo`
+- **There is no `.env` file in the project folder.** If there is one, the backend connects to the address inside it instead of your local database. Delete or rename it.
+- **Port 5000 is free.** The front end expects the backend on port 5000. On macOS, AirPlay Receiver uses port 5000. If you see `EADDRINUSE`, turn off AirPlay Receiver in System Settings.
 
-To test only the database connection, without starting the server, run:
-
-```bash
-npm run check:db
-```
-
-It prints `✅ Connected.` and the number of saved packages, or the same error message and checklist as above. The password in the printed address is always shown as `****`. This check needs the network, so `npm test` and GitHub Actions do not run it.
+The error message also lists checks about Atlas and `MONGO_URI`. Those apply only when you use a cloud database (see [Optional: use a shared cloud database](#optional-use-a-shared-cloud-database-mongodb-atlas)).
 
 ### 4. Start the front end (terminal 2)
 
@@ -170,6 +181,43 @@ Use made-up test data only. The package API does not require a login yet, so any
 1. Fill in the **Log a Package** form with test values and click **Submit**.
 2. "Package logged successfully!" means the record was saved. "Could not save package:" followed by a reason means it was not.
 3. To see every saved record, open http://127.0.0.1:5000/api/packages in a browser. Your test package should be in the list.
+4. To check that records last, stop the backend with **Ctrl+C** in terminal 1, run `npm start` again, and reload http://127.0.0.1:5000/api/packages. Your test package is still there, because it is saved in the database and not in the server's memory.
+
+### Optional: use a shared cloud database (MongoDB Atlas)
+
+Skip this section if you only want to run the app on one computer.
+
+This project's final feature stores packages in one shared cloud database, so every front desk computer sees the same list. The team's database password is not shared publicly. To try the feature, make your own free database:
+
+1. Create a free account at https://www.mongodb.com/cloud/atlas/register and create a free **M0** cluster.
+2. Under **Database Access**, add a database user with a username and password.
+3. Under **Network Access**, add your current IP address. Atlas refuses any computer that is not on this list, so add the new address whenever you change networks (home, campus, or a phone hotspot).
+4. Click **Connect**, then **Drivers**, and copy the connection string.
+5. In the project folder, make a `.env` file from the template:
+
+   ```bash
+   cp .env.example .env      # macOS, Linux, or Git Bash
+   copy .env.example .env    # Windows PowerShell or Command Prompt
+   ```
+
+6. Open `.env` and replace **everything after `MONGO_URI=`** with your own connection string, with your password filled in. The template holds the team's cluster address, so replacing only the username and password is not enough. To name the database, put `hotel-tracker` right after `.mongodb.net/`.
+7. Run `npm run check:db`, then `npm start`. The password in any printed address is always shown as `****`.
+
+Team members can instead ask a teammate for a database user on the team's cluster. In that case, replace only `<db_username>` and `<db_password>` in `.env`.
+
+Never commit `.env` (`.gitignore` already keeps it out), and never paste a real connection string into code, issues, or screenshots.
+
+## How to use the new feature: shared package records
+
+The feature is that package records are stored in one shared database instead of separately on each computer. A package logged at one front desk computer shows up on every other computer that uses the same database.
+
+To see it, you need two computers that both followed [the cloud database steps](#optional-use-a-shared-cloud-database-mongodb-atlas) with the **same** connection string, and both have their own IP address on the Atlas access list:
+
+1. On both computers, run `npm start` (terminal 1) and `npm run dev` (terminal 2).
+2. On computer A, log a package with test values, for example tracking number `TEST-DEMO-001`.
+3. On computer B, open http://127.0.0.1:5000/api/packages. The package from computer A is in the list, even though nobody typed it on computer B.
+
+With the local setup from steps 1 to 5, the records are saved only on your own computer, but they still last after the server restarts (step 5, item 4).
 
 
 ## Usage
@@ -261,8 +309,9 @@ The running app supports package logging. Features described as planned have not
 
 See [Installation and setup](#installation-and-setup). In short, after the one-time setup:
 
-1. Terminal 1: `npm start` (backend, port 5000). Wait for `✅ Connected to MongoDB`.
-2. Terminal 2: `npm run dev` (front end, port 5173).
+1. Make sure MongoDB is running on your computer (or that `.env` holds your Atlas connection string).
+2. Terminal 1: `npm start` (backend, port 5000). Wait for `✅ Connected to MongoDB`.
+3. Terminal 2: `npm run dev` (front end, port 5173), then open http://localhost:5173.
 
 ## Future Improvements
 
